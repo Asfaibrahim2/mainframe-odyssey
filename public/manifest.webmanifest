@@ -1,0 +1,23 @@
+{
+  "name": "Mainframe Odyssey — Frontend Odyssey",
+  "short_name": "Mainframe",
+  "description": "Theme 3: Inside a Computer. Scroll story with 3D scenes and three learning levels.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#030712",
+  "icons": [
+    {
+      "src": "/pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "maskable",
+      "src": "/pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
