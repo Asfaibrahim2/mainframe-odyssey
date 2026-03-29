@@ -1,83 +1,42 @@
 # Mainframe Odyssey
 
-**Frontend Odyssey · Theme 3 — Inside a Computer**  
-An immersive, scroll-driven story through the PC: motherboard, power, CPU, RAM, GPU, storage, and networking—with 3D scenes, insight cards, and a conclusion quiz.
+My entry for **Frontend Odyssey**, **Theme 3 — Inside a Computer**.
+
+It’s a scrolling story that walks through what’s inside a PC (motherboard, PSU, CPU, RAM, GPU, storage, network). There’s a 3D background that changes per section, little insight cards you can flip, a quiz at the end, and you can switch the text between beginner / intermediate / advanced if you want more or less detail.
 
 ---
 
-## Submit this hackathon (checklist)
+## Links for submission
 
-Before you submit, **replace the placeholders** with your real links.
+I still need to paste my real URLs here after I deploy:
 
-| Deliverable | Your link |
-|-------------|-----------|
-| **GitHub repository** | `https://github.com/YOUR_USERNAME/YOUR_REPO_NAME` |
-| **Live site** (Vercel, Netlify, or GitHub Pages) | `https://YOUR_DEPLOY_URL` |
-
-**Suggested flow:** push this repo to GitHub → connect the repo to **Vercel** or **Netlify** (see below) → copy the production URL → paste both links into the submission form.
+- GitHub repo: `https://github.com/YOUR_USERNAME/YOUR_REPO_NAME`
+- Live site (Vercel or whatever I use): `https://YOUR_DEPLOY_URL`
 
 ---
 
-## Project description (200–300 words — copy for organizers)
+## Blurb for the organizers (~200–300 words)
 
-**Mainframe Odyssey** is an interactive storytelling site built for **Theme 3: Inside a Computer**. Instead of a static explainer, users explore a **five-part narrative arc**—Hero, Introduction, Exploration, Insight, and Conclusion—while scrolling through how real hardware fits together: the motherboard as platform, the PSU as stable power, the CPU and RAM as thinking and workspace, the GPU as massively parallel work, storage as persistence, and the network as the machine’s bridge to the world.
+You can copy this straight into the form if it fits their word limit.
 
-**Scroll** is the main mechanic: **GSAP ScrollTrigger** reveals chapter content as you move; a **Framer Motion** parallax field responds to scroll progress; a top **progress bar** and sticky **story-beat rail** (on large screens) keep orientation. Each chapter pairs short text at **three depth levels** (beginner, intermediate, advanced) with a **React Three Fiber** scene—lazy-loaded so the first load stays lighter—and **Insight** flip cards for deliberate “aha” moments.
+Mainframe Odyssey is my take on Theme 3, Inside a Computer. I didn’t want it to feel like a boring slideshow of diagrams, so I built something you actually scroll through like a story. The idea is you move from the motherboard and power, through the CPU and RAM, then the GPU and storage, and end on networking before a short quiz.
 
-**Interaction** goes beyond reading: a **signal clarity** slider ties UI glass and 3D lighting together; **visual boost** dials up motion for demos; **blueprint nodes** in the 3D view expose detail on click or hover; the bottom **HUD** jumps between sections; **arrow keys** move chapter to chapter; a short **quiz** closes the story. **Accessibility** is considered with a skip link, polite live updates for the current chapter, visible focus states, and reduced-motion-friendly treatment for parallax, the hero neural loop, and flip cards.
+Scroll does most of the work: when you move down the page, new text and UI fade in using GSAP, and there’s a parallax layer in the background so it doesn’t feel totally flat. Each chapter has a React Three Fiber scene behind the text (I lazy-loaded the 3D part so the first load isn’t as heavy). You can drag a “signal clarity” slider that affects both the glass UI and how bright the scene feels, flip insight cards for extra takeaways, and poke the little hotspot nodes in the 3D view for more detail. There’s a starter boot screen, typed text in places, and a bottom nav so you can jump sections; arrow keys also move between chapters on a keyboard.
 
-**Design process:** lock the story spine and learning goals first, match each beat to a simple 3D metaphor, then layer motion only where it supports comprehension—cool visuals, but readability and narrative come first.
-
----
-
-## Mandatory requirements (Frontend Odyssey)
-
-| Requirement | Met by |
-|-------------|--------|
-| ≥5 sections, cohesive narrative | Prologue + 7 chapters + quiz; **five-beat** rail maps Hero → Conclusion |
-| ≥2 scroll-based effects | Scroll-triggered **reveals** + scroll-linked **parallax** (+ progress bar) |
-| ≥3 interactive elements | Depth toggle, clarity slider, visual boost, insight cards, HUD, 3D nodes, quiz, keyboard nav |
-| ≥3 animations | Boot loader, typing, parallax, GSAP staggers, scanline, neural loop, 3D motion, flip cards |
-| Responsive layout | Reflows header, HUD, quiz grid; rail hidden on small viewports |
-| Allowed stack | React, TypeScript, GSAP, Three.js / R3F, Framer Motion, CSS |
+I tried to keep accessibility in mind too: skip link, a live region that announces the chapter, and reduced motion respects system settings where I could. The stack is React, TypeScript, Vite, GSAP, Framer Motion, and three.js via R3F. Overall I wanted something that looks polished but still reads clearly — fun visuals, but the explanation comes first.
 
 ---
 
-## Deploy (pick one)
-
-### Vercel (recommended)
-
-1. Push this project to GitHub.  
-2. [vercel.com](https://vercel.com) → **Add New Project** → import the repo.  
-3. Framework: **Vite** (auto-detected).  
-4. Build command: `npm run build` · Output directory: `dist`  
-5. Deploy → copy the **Production** URL into the table above.
-
-### Netlify
-
-1. Push to GitHub.  
-2. [netlify.com](https://netlify.com) → import repo.  
-3. Build: `npm run build` · Publish: `dist`  
-4. (Optional) `netlify.toml` in this repo already sets build/publish and asset caching.
-
-### GitHub Pages (project site)
-
-1. In `vite.config.ts`, set `base` to your repo path, e.g. `base: '/YOUR_REPO_NAME/'`.  
-2. `npm run build`  
-3. Deploy the `dist` folder with your usual Pages action or branch.
-
----
-
-## Run locally
+## How to run it on your machine
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the URL shown in the terminal (default `http://localhost:5173`).
+Then open whatever URL Vite prints (usually `http://localhost:5173`).
 
-**Production build & preview:**
+To check the production build locally:
 
 ```bash
 npm run build
@@ -86,12 +45,22 @@ npm run preview
 
 ---
 
-## Tech stack
+## Deploying (what I used / what works)
 
-React 19 · TypeScript · Vite · GSAP + ScrollTrigger · Framer Motion · React Three Fiber · drei · postprocessing · Three.js
+**Vercel:** Push the repo to GitHub, connect it on vercel.com, make sure it’s a Vite project. Build command `npm run build`, output folder `dist`. That’s it for a normal setup.
+
+**Netlify:** Same idea — build `npm run build`, publish `dist`. There’s a `netlify.toml` in the repo that already sets that up.
+
+**GitHub Pages:** You have to set `base` in `vite.config.ts` to match the repo name (see Vite docs), then build and upload `dist`. I didn’t use Pages for the main demo but it should work if you need it.
+
+---
+
+## Tech I used
+
+React 19, TypeScript, Vite, GSAP + ScrollTrigger, Framer Motion, React Three Fiber / drei / three.js (postprocessing for bloom etc.).
 
 ---
 
 ## License
 
-Submission for **Frontend Odyssey**; adjust or add a license when you publish publicly.
+No proper license picked yet — this is mainly for the hackathon submission. I’ll add one later if I keep the repo public long term.
